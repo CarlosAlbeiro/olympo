@@ -35,7 +35,7 @@ const ServicesSection = () => {
                     src={getMediaUrl(service.image)}
                     alt={service.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=500&auto=format&fit=crop'; }}
+                    onError={(e) => { (e.target as HTMLImageElement).src = 'public/placeholder.png'; }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
                     <span className="text-white font-bold text-lg">${service.price.toLocaleString()}</span>

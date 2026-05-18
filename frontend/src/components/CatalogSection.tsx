@@ -41,7 +41,7 @@ const CatalogSection = () => {
             Nuestro Catálogo
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            Explora nuestra selección de productos profesionales para resaltar tu belleza.
+            Explora nuestra selección de suplementos.
           </p>
         </div>
 
@@ -70,7 +70,7 @@ const CatalogSection = () => {
                 src={getMediaUrl(product.image)} 
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 alt={product.name}
-                onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=500&auto=format&fit=crop'; }}
+                onError={(e) => { (e.target as HTMLImageElement).src = 'public/placeholder.png'; }}
               />
               
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />

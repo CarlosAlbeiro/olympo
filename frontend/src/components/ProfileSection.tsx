@@ -71,7 +71,7 @@ const ProfileSection = () => {
                       src={slide.content}
                       alt={profile.name}
                       className="w-full h-full object-cover"
-                      onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=500&auto=format&fit=crop'; }}
+                      onError={(e) => { (e.target as HTMLImageElement).src = 'public/placeholder.png'; }}
                     />
 
                   ) : (

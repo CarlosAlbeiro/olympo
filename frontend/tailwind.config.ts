@@ -14,7 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['Playfair Display', 'serif'],
+        display: ['Bebas Neue', 'sans-serif'],
+        serif: ['Cinzel', 'serif'],
         body: ['Inter', 'sans-serif'],
       },
       colors: {

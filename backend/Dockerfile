@@ -57,6 +57,6 @@ COPY . .
 # Ensure uploads directory exists
 RUN mkdir -p uploads
 
-EXPOSE 3050
+EXPOSE 3054
 
 CMD ["node", "index.js"]

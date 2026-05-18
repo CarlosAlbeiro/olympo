@@ -1,16 +1,20 @@
--- Script de creación de base de datos para Luisa Restrepo Website
+-- Script de creación de base de datos para Mi Negocio Website (Cascarón)
 -- Motor recomendado: PostgreSQL
 
 -- LIMPIEZA
-DROP TABLE IF EXISTS service_requests CASCADE;
-DROP TABLE IF EXISTS products CASCADE;
-DROP TABLE IF EXISTS brands CASCADE;
-DROP TABLE IF EXISTS services CASCADE;
-DROP TABLE IF EXISTS categories CASCADE;
+DROP TABLE IF EXISTS brands CASCADE;--
+--catalog_categories
+DROP TABLE IF EXISTS categories CASCADE;--
+DROP TABLE IF EXISTS clients CASCADE;
 DROP TABLE IF EXISTS contact_info CASCADE;
+DROP TABLE IF EXISTS products CASCADE;
 DROP TABLE IF EXISTS profile CASCADE;
+DROP TABLE IF EXISTS service_requests CASCADE;
+DROP TABLE IF EXISTS services CASCADE;
+--service_categories
 DROP TABLE IF EXISTS site_sections CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS whatsapp_config CASCADE;
 
 -- 0. Usuarios para autenticación
 CREATE TABLE users (
@@ -41,6 +45,10 @@ CREATE TABLE profile (
     stats_products VARCHAR(20) DEFAULT '120+',
     stats_awards VARCHAR(20) DEFAULT '15',
     tiktok_video_url TEXT,
+    -- WhatsApp automation settings
+    auto_response_active BOOLEAN DEFAULT true,
+    wa_msg_advice TEXT DEFAULT 'Hola! He visto tu perfil y me gustaría recibir asesoría.',
+    wa_msg_product TEXT DEFAULT 'Hola! Me interesa este producto: {product}',
     is_active BOOLEAN DEFAULT true,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
@@ -107,6 +115,7 @@ CREATE TABLE products (
     description TEXT,
     price DECIMAL(10, 2),
     image_url TEXT,
+    is_promotion BOOLEAN DEFAULT false,
     is_active BOOLEAN DEFAULT true,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
@@ -119,7 +128,32 @@ CREATE TABLE service_requests (
     request_date DATE DEFAULT CURRENT_DATE,
     request_time TIME DEFAULT CURRENT_TIME,
     status VARCHAR(20) DEFAULT 'pendiente',
+    -- Legal and tracking fields
+    consent_given BOOLEAN DEFAULT false,
+    ip_address VARCHAR(50),
+    policy_version VARCHAR(20) DEFAULT 'v1.0',
+    source VARCHAR(50) DEFAULT 'web',
+    product_info TEXT,
+    product_image TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 9. Clientes
+CREATE TABLE clients (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    phone VARCHAR(50),
+    email VARCHAR(255),
+    city VARCHAR(255),
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- 10. Configuración de WhatsApp (Estado del Cliente Web)
+CREATE TABLE whatsapp_config (
+    id SERIAL PRIMARY KEY,
+    status VARCHAR(20) DEFAULT 'disconnected',
+    qr_code TEXT,
+    last_update TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
 -- DATOS INICIALES
@@ -129,22 +163,10 @@ INSERT INTO site_sections (section_name, is_active) VALUES
 ('hero', true), ('services', true), ('catalog', true), ('profile', true), ('contact', true);
 
 INSERT INTO profile (name, bio, is_active) VALUES 
-('Luisa Restrepo', 'Maquilladora profesional apasionada por resaltar la belleza natural...', true);
+('Mi Negocio', 'Descripción breve de tu negocio y lo que haces para tus clientes...', true);
 
 INSERT INTO contact_info (phone, email, address, instagram_url) VALUES 
-('+57 300 000 0000', 'hola@luisarestrepo.com', 'Medellín, Colombia', 'https://instagram.com/luisarestrepo');
+('+57 300 000 0000', 'contacto@minegocio.com', 'Ciudad, País', 'https://instagram.com/minegocio');
 
--- Marcas (Del JSON)
-INSERT INTO brands (name) VALUES 
-('Atenea'), ('Bloomshell'), ('Trendy'), ('Ruby Rose'), ('Ani-K'), ('Montoc'), ('Girly'), ('Engol'), ('Ruby Face'), ('Sweer Beuty'), ('Maange'), ('Lula Original'), ('Samy Original'), ('Lluvia de Estrellas Original'), ('Girly Original'), ('Vive Beauty Original'), ('Sara Marín Originales'), ('WE Originales'), ('OG Original'), ('Purpure Original'), ('Ame Original'), ('Dolce Bella Original'), ('Raquel Original'), ('Elaya Original'), ('Bioaqua Original'), ('Prosa Original'), ('Sagui Original'), ('By Yaja Original'), ('Fantiluna Original'), ('MYK Original');
+INSERT INTO whatsapp_config (status) VALUES ('disconnected');
 
--- Categorías (Del JSON)
-INSERT INTO categories (name, type, icon) VALUES 
-('Brochas', 'product', '🖌️'),
-('Paletas de Ojos', 'product', '🎨'),
-('Labiales, Tintas y Brillos', 'product', '💄'),
-('Iluminadores, Rubores y Contornos', 'product', '✨'),
-('Cejas y Pestañas', 'product', '👁️'),
-('Polvos Sueltos', 'product', '☁️'),
-('Productos Corporales', 'product', '🧼'),
-('Esponjas y Accesorios', 'product', '🎒');
